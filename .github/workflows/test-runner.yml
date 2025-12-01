@@ -1,0 +1,15 @@
+name: Test self-hosted runner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: [self-hosted, gitlab-lab]
+    steps:
+      - name: Print env info
+        run: |
+          echo "Hello from Azure VM self-hosted runner"
+          uname -a
+          hostname
+          docker ps
